@@ -1,6 +1,6 @@
 ---
 import { SITE_TITLE } from "../config/site";
-import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
 <SiteLayout
@@ -14,12 +14,41 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <p class="label-text mb-3">
       Start typing to filter the built-in directory, or browse the first set alphabetically.
     </p>
-    <input
-      type="text"
-      id="page-bang-search"
-      placeholder="Search by bang, site name, or domain..."
-      class="input-field text-sm"
-    />
+    <div class="relative">
+      <input
+        type="text"
+        id="page-bang-search"
+        placeholder="Search by bang, site name, or domain..."
+        class="input-field min-w-0 flex-1 pr-4 sm:pr-32"
+      />
+      <div
+        data-shortcut-hint
+        class="pointer-events-none absolute inset-y-0 right-4 hidden items-center gap-1 text-[0.72rem] text-text-muted sm:flex"
+        aria-hidden="true"
+      >
+        <span class="font-600">Focus:</span>
+        <kbd
+          data-shortcut-chip="slash"
+          class="rounded-[0.7rem] border border-white/70 bg-white/88 px-2 py-1 font-mono text-[0.72rem] leading-none shadow-[0_6px_14px_rgba(15,39,64,0.08)] transition-colors duration-150"
+        >
+          /
+        </kbd>
+        <span>or</span>
+        <kbd
+          data-shortcut-chip="modifier"
+          data-shortcut-modifier
+          class="rounded-[0.7rem] border border-white/70 bg-white/88 px-2 py-1 font-mono text-[0.72rem] leading-none shadow-[0_6px_14px_rgba(15,39,64,0.08)] transition-colors duration-150"
+        >
+          ⌘
+        </kbd>
+        <kbd
+          data-shortcut-chip="k"
+          class="rounded-[0.7rem] border border-white/70 bg-white/88 px-2 py-1 font-mono text-[0.72rem] leading-none shadow-[0_6px_14px_rgba(15,39,64,0.08)] transition-colors duration-150"
+        >
+          K
+        </kbd>
+      </div>
+    </div>
     <div id="page-bang-results" class="mt-4 grid gap-2"></div>
   </section>
 

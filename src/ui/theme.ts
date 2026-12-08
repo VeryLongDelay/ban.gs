@@ -118,7 +118,7 @@ function initSearchShortcut() {
 
   updateShortcutModifierLabel();
 
-  const search = document.querySelector<HTMLInputElement>('#try-query');
+  const search = document.querySelector<HTMLInputElement>('#try-query, #page-bang-search');
   search?.addEventListener('focus', () => {
     setShortcutHintVisible(false);
     resetShortcutChips();

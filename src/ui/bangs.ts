@@ -10,6 +10,7 @@ async function init() {
     countSelector: '#page-bang-count',
     inputSelector: '#page-bang-search',
     resultsSelector: '#page-bang-results',
+    showInitialResults: false,
     resultLimit: 60
   });
 

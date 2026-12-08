@@ -10,6 +10,7 @@ interface BangBrowserOptions {
   emptyText?: string;
   initialLimit?: number;
   inputSelector: string;
+  showInitialResults?: boolean;
   resultsSelector: string;
   resultLimit?: number;
 }
@@ -36,6 +37,7 @@ export async function setupBangBrowser({
   emptyText = 'No matches',
   initialLimit = 24,
   inputSelector,
+  showInitialResults = true,
   resultsSelector,
   resultLimit = 40
 }: BangBrowserOptions) {
@@ -53,6 +55,13 @@ export async function setupBangBrowser({
 
   function render(query: string) {
     const normalized = query.trim().toLowerCase();
+    if (!normalized && !showInitialResults) {
+      results.replaceChildren();
+      results.hidden = true;
+      return;
+    }
+
+    results.hidden = false;
     const hits =
       normalized.length === 0
         ? entries.slice(0, initialLimit)
