@@ -155,7 +155,9 @@ const jsonLd = {
         />
         {showTrySearch && (
           <div class="mb-4 sm:mb-6">
-            <TrySearch />
+            <slot name="search">
+              <TrySearch />
+            </slot>
           </div>
         )}
         <main class="flex-1 pb-8">
