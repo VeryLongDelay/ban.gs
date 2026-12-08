@@ -3,7 +3,6 @@ import { flashAnim } from './animations';
 import { setSuggestCookie } from './cookie';
 import { DB, readCustomBangs } from './db';
 import { $ } from './dom';
-import { initLiquidMetal } from './liquid-metal';
 import { setupModal } from './modal';
 import { initSettings } from './settings';
 
@@ -168,6 +167,53 @@ function initConsoleEasterEgg() {
   );
 }
 
+function deferLiquidMetal(wordmark: HTMLElement, canvas: HTMLCanvasElement): () => void {
+  let flash = () => {};
+  let started = false;
+
+  const initialize = () => {
+    if (started) {
+      return;
+    }
+    started = true;
+    void import('./liquid-metal')
+      .then(({ initLiquidMetal }) => {
+      const metal = initLiquidMetal(canvas, SITE_TITLE);
+      wordmark.classList.add('has-shader');
+      flash = metal.flash;
+      })
+      .catch(() => {});
+  };
+
+  const scheduleIdle = () => {
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+    };
+    if (idleWindow.requestIdleCallback) {
+      idleWindow.requestIdleCallback(initialize, { timeout: 1500 });
+    } else {
+      window.setTimeout(initialize, 200);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          scheduleIdle();
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(wordmark);
+  } else {
+    scheduleIdle();
+  }
+
+  return () => flash();
+}
+
 async function syncSuggestCookie() {
   const [provider, trigger, url, custom] = await Promise.all([
     db.getSetting('suggest-provider').then(v => v || 'default'),
@@ -189,13 +235,12 @@ function init() {
 
   const wordmark = document.querySelector('.wordmark') as HTMLElement | null;
   const metalCanvas = document.querySelector('#metal-canvas') as HTMLCanvasElement | null;
-  const metal = wordmark && metalCanvas ? initLiquidMetal(metalCanvas, SITE_TITLE) : null;
-  wordmark?.classList.add('has-shader');
+  const flashMetal = wordmark && metalCanvas ? deferLiquidMetal(wordmark, metalCanvas) : () => {};
 
   $('#copy-btn').addEventListener('click', async () => {
     await navigator.clipboard.writeText($<HTMLInputElement>('#setup-url').value);
     flashAnim($<HTMLInputElement>('#setup-url'));
-    metal?.flash();
+    flashMetal();
     $('#copy-btn').textContent = 'Copied!';
     setTimeout(() => ($('#copy-btn').textContent = 'Copy'), 1500);
   });
