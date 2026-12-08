@@ -178,9 +178,9 @@ function deferLiquidMetal(wordmark: HTMLElement, canvas: HTMLCanvasElement): () 
     started = true;
     void import('./liquid-metal')
       .then(({ initLiquidMetal }) => {
-      const metal = initLiquidMetal(canvas, SITE_TITLE);
-      wordmark.classList.add('has-shader');
-      flash = metal.flash;
+        const metal = initLiquidMetal(canvas, SITE_TITLE);
+        wordmark.classList.add('has-shader');
+        flash = metal.flash;
       })
       .catch(() => {});
   };
