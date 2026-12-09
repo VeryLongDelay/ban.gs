@@ -5,7 +5,7 @@ import { join, normalize } from 'node:path';
 import { Readable } from 'node:stream';
 import { handleOpenSearchRequest, handleSuggestRequest } from '../src/server/handlers';
 import { pageHeaders, SW_HEADERS } from '../src/server/headers';
-import { getStaticRedirect } from '../src/server/redirects';
+import { getHostRedirect, getStaticRedirect } from '../src/server/redirects';
 import { readPathname } from '../src/shared/raw-url';
 import { buildSite } from './site-build';
 
@@ -181,6 +181,12 @@ console.log(`Dev server: http://localhost:${port}`);
 
 createServer(async (req, res) => {
   const request = requestFromNode(req);
+  const url = new URL(request.url);
+  const hostRedirect = getHostRedirect(url.hostname);
+  if (hostRedirect) {
+    await sendNodeResponse(redirectResponse(`${hostRedirect}${url.search}`, 301), res);
+    return;
+  }
   const pathname = readPathname(request.url);
   const redirectTarget = getStaticRedirect(pathname);
 

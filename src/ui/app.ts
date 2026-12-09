@@ -4,7 +4,6 @@ import { setSuggestCookie } from './cookie';
 import { DB, readCustomBangs } from './db';
 import { $ } from './dom';
 import { setupModal } from './modal';
-import { initSettings } from './settings';
 
 const db = new DB();
 // biome-ignore lint/complexity/noUselessStringRaw: ascii art
@@ -245,7 +244,9 @@ function init() {
     setTimeout(() => ($('#copy-btn').textContent = 'Copy'), 1500);
   });
 
-  const { openModal, syncFromHash } = setupModal(() => initSettings(db));
+  const { openModal, syncFromHash } = setupModal(() => {
+    void import('./settings').then(({ initSettings }) => initSettings(db));
+  });
 
   if (location.pathname === '/settings') {
     history.replaceState(null, '', `${location.origin}/#settings`);

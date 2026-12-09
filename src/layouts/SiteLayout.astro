@@ -133,10 +133,6 @@ const jsonLd = {
         }
       })();
     </script>
-    <script is:inline>
-      "use strict";
-      fetch("/opensearch.xml");
-    </script>
   </head>
   <body>
     <div
@@ -168,7 +164,7 @@ const jsonLd = {
     <slot name="afterBody" />
 
     <script type="module" src="/theme.js"></script>
-    <script type="module" src="/app.js"></script>
+    {(showTrySearch || showSettingsButton) && <script type="module" src="/app.js"></script>}
     {pageScript && <script type="module" src={`/${pageScript}.js`}></script>}
     {
       registerServiceWorker && (

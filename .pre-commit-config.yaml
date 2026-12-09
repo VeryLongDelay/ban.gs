@@ -1,16 +1,19 @@
 repos:
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
-        stages: [pre-commit]
 
   - repo: local
     hooks:
       - id: trufflehog
         name: TruffleHog
-        description: Detect secrets in Git changes.
-        entry: bash -c 'trufflehog git file://. --since-commit HEAD --results=verified,unknown --no-update --fail'
+        description: Detect secrets in your data.
+        entry: trufflehog git file://.
+        args:
+          - --no-update
+          - --exclude-paths=.trufflehogignore
+          - --fail
         language: system
         pass_filenames: false
-        stages: [pre-commit]
+        stages: ['pre-commit', 'pre-push']
