@@ -24,7 +24,6 @@ const ASSETS = [
   '/app.js',
   '/theme.js',
   '/icon.svg',
-  '/ogimage.png',
   '/site.webmanifest',
   '/apple-touch-icon.png',
   '/favicon.ico',
