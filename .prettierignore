@@ -1,4 +1,39 @@
-node_modules
-dist
 *.geojson
 *.min.js
+
+# Build output
+dist/
+build/
+out/
+.next/
+coverage/
+
+# Dependencies and caches
+node_modules/
+.cache/
+.parcel-cache/
+
+# Lockfiles — often huge and machine-generated
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Generated code
+generated/
+*.generated.*
+**/*.gen.ts
+graphql/generated/
+
+# Assets and minified files
+public/
+*.min.js
+*.min.css
+*.map
+
+# Markdown/docs that may be intentionally formatted
+CHANGELOG.md
+docs/generated/
+
+# Prettier-unsupported or problematic formats
+*.html
+*.svg
