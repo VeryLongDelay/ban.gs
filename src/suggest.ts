@@ -179,27 +179,32 @@ export interface SuggestSettingsWithCleanup {
   rewrittenSuggestCookie: string | null;
 }
 
+function parseSettingsFromRawUrlInternal(
+  rawUrl: string,
+  request: Request,
+  spOverride: string | null | undefined,
+  includeBangContext: boolean,
+  includeRewrite: boolean
+): SuggestSettingsWithCleanup {
+  const result = parseCookieInternalWithRewrite(
+    request.headers.get('Cookie') || '',
+    includeBangContext,
+    includeRewrite
+  );
+  const sp = spOverride ?? readQueryParam(rawUrl, 'sp');
+  if (sp) {
+    result.settings.provider = sp;
+  }
+  return result;
+}
+
 export function parseSettingsFromRawUrlWithCleanup(
   rawUrl: string,
   request: Request,
   spOverride?: string | null,
   includeBangContext = true
 ): SuggestSettingsWithCleanup {
-  const { settings, rewrittenSuggestCookie } = parseCookieInternalWithRewrite(
-    request.headers.get('Cookie') || '',
-    includeBangContext,
-    true
-  );
-
-  const sp = spOverride ?? readQueryParam(rawUrl, 'sp');
-  if (sp) {
-    settings.provider = sp;
-  }
-
-  return {
-    settings,
-    rewrittenSuggestCookie
-  };
+  return parseSettingsFromRawUrlInternal(rawUrl, request, spOverride, includeBangContext, true);
 }
 
 export function parseSettingsFromRawUrl(
@@ -208,18 +213,8 @@ export function parseSettingsFromRawUrl(
   spOverride?: string | null,
   includeBangContext = true
 ): SuggestSettings {
-  const settings = parseCookieInternalWithRewrite(
-    request.headers.get('Cookie') || '',
-    includeBangContext,
-    false
-  ).settings;
-
-  const sp = spOverride ?? readQueryParam(rawUrl, 'sp');
-  if (sp) {
-    settings.provider = sp;
-  }
-
-  return settings;
+  return parseSettingsFromRawUrlInternal(rawUrl, request, spOverride, includeBangContext, false)
+    .settings;
 }
 
 export function parseSettings(url: URL, request: Request): SuggestSettings {

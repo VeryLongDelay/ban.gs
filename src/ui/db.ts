@@ -48,14 +48,16 @@ export class DB {
   }
 
   async exportAll() {
+    const settings = Object.fromEntries(
+      await Promise.all(
+        Object.entries(VALID_SETTING_KEYS).map(async ([exportKey, key]) => [
+          exportKey,
+          await this.getSetting(key)
+        ])
+      )
+    );
     return {
-      settings: {
-        defaultBang: await this.getSetting('default-bang'),
-        suggestProvider: await this.getSetting('suggest-provider'),
-        suggestUrl: await this.getSetting('suggest-url'),
-        luckyProvider: await this.getSetting('lucky-provider'),
-        luckyUrl: await this.getSetting('lucky-url')
-      },
+      settings,
       customBangs: await this.getAllCustomBangs(),
       exported: new Date().toISOString()
     };

@@ -159,18 +159,23 @@ function serializeCurrentStatsSnapshot(): string {
   });
 }
 
+function statsSelectionCard(entry: DisplayEntry, large = false): HTMLButtonElement {
+  const article = el(
+    'button',
+    `${large ? 'rounded-[24px] p-4' : 'rounded-[22px] px-4 py-3'} border border-white/70 bg-bg-soft text-left transition-colors duration-200 hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/50 dark:border-white/10`
+  );
+  article.type = 'button';
+  article.dataset.statsTrigger = entry.trigger;
+  return article;
+}
+
 function buildLeaderboard(entries: DisplayEntry[]) {
   const container = $('#stats-top-list');
   container.replaceChildren();
   const maxScore = entries[0]?.score || 1;
 
   for (const [index, entry] of entries.slice(0, 10).entries()) {
-    const article = el(
-      'button',
-      'rounded-[24px] border border-white/70 bg-bg-soft p-4 text-left transition-colors duration-200 hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/50 dark:border-white/10'
-    );
-    article.type = 'button';
-    article.dataset.statsTrigger = entry.trigger;
+    const article = statsSelectionCard(entry, true);
     const width = Math.max(12, Math.round((entry.score / maxScore) * 100));
     article.innerHTML = `
       <div class="flex items-start justify-between gap-4">
@@ -207,12 +212,7 @@ function buildRecent(entries: DisplayEntry[]) {
   container.replaceChildren();
 
   for (const entry of [...entries].sort((a, b) => b.lastUsedAt - a.lastUsedAt).slice(0, 8)) {
-    const article = el(
-      'button',
-      'rounded-[22px] border border-white/70 bg-bg-soft px-4 py-3 text-left transition-colors duration-200 hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/50 dark:border-white/10'
-    );
-    article.type = 'button';
-    article.dataset.statsTrigger = entry.trigger;
+    const article = statsSelectionCard(entry);
     article.innerHTML = `
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
@@ -247,12 +247,7 @@ function buildFrequency(entries: DisplayEntry[]) {
   const totalUses = entries.reduce((sum, entry) => sum + entry.count, 0);
 
   for (const entry of ranked) {
-    const article = el(
-      'button',
-      'rounded-[22px] border border-white/70 bg-bg-soft px-4 py-3 text-left transition-colors duration-200 hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/50 dark:border-white/10'
-    );
-    article.type = 'button';
-    article.dataset.statsTrigger = entry.trigger;
+    const article = statsSelectionCard(entry);
     const width = Math.max(10, Math.round((entry.count / maxCount) * 100));
     article.innerHTML = `
       <div class="flex items-start justify-between gap-3">

@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@minify-html/node": "0.18.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@unocss/cli": "66.14.0",
     "astro": "^7.5.2",
@@ -41,6 +41,6 @@
     "defu": "6.1.7",
     "postcss": "8.5.35",
     "rollup": "4.71.0",
-    "vite": "8.4.3"
+    "vite": "8.4.4"
   }
 }
