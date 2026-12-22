@@ -1,4 +1,6 @@
 ---
+import TrySearch from "./TrySearch.astro";
+
 interface Props {
   settingsHref?: string;
   exampleCount?: number;
@@ -43,60 +45,50 @@ const examples = [
 ];
 ---
 
-<section class="card mb-6 overflow-hidden p-0">
-  <div
-    class="grid gap-5 border-b border-white/70 bg-linear-to-br from-primary-50 via-white to-sky-50 px-5 py-5 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)] lg:items-center"
-  >
-    <div>
-      <div
-        class="mb-3 inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-xs font-700 uppercase tracking-[0.22em] text-primary-700"
-      >
-        Try a bangs search
-        <span class="h-1 w-1 rounded-full bg-primary-300"></span>
-        Private by design
-      </div>
-      <h1
-        class="font-display text-[1.9rem] font-700 leading-tight tracking-[-0.04em] text-text sm:text-[2.25rem]"
-      >
-        Search from anywhere with <a
-          href="https://duckduckgo.com/bangs"
-          class="font-700 no-underline"
-          target="_blank">!bangs</a
-        >
-      </h1>
-      <p class="mt-3 max-w-[58ch] text-sm leading-7 text-text-secondary sm:text-[0.98rem]">
-        Use a bang to jump to a destination, or type a normal query and let your default engine
-        take over. Change your default search engine in <a
-          href={settingsHref}
-          class="font-700 no-underline">Settings</a
-        >.
-      </p>
-    </div>
-
-    <div class="rounded-[24px] border border-white/80 bg-white/86 p-4">
-      <p class="text-sm font-700 text-text">Quick examples</p>
-      <div
-        id="example-list"
-        data-count={exampleCount}
-        data-daily-rotation={dailyRotation ? "true" : "false"}
-        class="mt-3 flex flex-wrap gap-2 text-sm"
-      >
-        {
-          examples.map((example) => (
-            <a
-              href={example.href}
-              class="example-item hidden rounded-full border border-primary-100 bg-white/90 px-3 py-1.5 no-underline"
-            >
-              {example.label}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-
+<section class="home-search" aria-label="Search">
+  <TrySearch />
+  <p class="search-note">Your queries stay on your device. Manage your default engine in <a href={settingsHref}>Settings</a>.</p>
 </section>
 
+<section class="home-hero">
+  <div class="hero-heading">
+    <p class="eyebrow"><span class="status-dot"></span> Local-first search</p>
+    <h1>Search anywhere<br class="hero-break" /> with <a href="https://duckduckgo.com/bangs" target="_blank" rel="noreferrer">!bangs</a></h1>
+    <p class="hero-description">Jump straight to the sites you search. Type a bang and your query, or use your default search engine.</p>
+  </div>
+  <div class="route-example" aria-label="Example of a bang redirect">
+    <p class="eyebrow">How it works</p>
+    <div class="route-step">
+      <span class="route-step-label">You type</span>
+      <code><strong>!gh</strong> react</code>
+    </div>
+    <div class="route-connector" aria-hidden="true">↓</div>
+    <div class="route-step">
+      <span class="route-step-label">Search on</span>
+      <span class="route-destination">GitHub <span aria-hidden="true">↗</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="examples-section" aria-labelledby="examples-heading">
+  <div class="examples-heading">
+    <div>
+      <p class="eyebrow">Explore</p>
+      <h2 id="examples-heading">Try an example</h2>
+    </div>
+    <a class="directory-link" href="/bangs">Browse all bangs <span aria-hidden="true">↗</span></a>
+  </div>
+  <div
+    id="example-list"
+    data-count={exampleCount}
+    data-daily-rotation={dailyRotation ? "true" : "false"}
+    class="example-list"
+  >
+    {examples.map((example, index) => (
+      <a href={example.href} class={`example-item ${index < exampleCount ? "" : "hidden"}`}>{example.label}</a>
+    ))}
+  </div>
+</section>
 
 <script>
   import { showSearchExamples } from "../ui/try-search-examples";

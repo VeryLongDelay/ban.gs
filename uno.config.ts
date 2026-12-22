@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, presetUno } from 'unocss';
 
 export default defineConfig({
@@ -712,7 +713,8 @@ export default defineConfig({
           }
         }
       `
-    }
+    },
+    { getCSS: () => readFileSync(new URL('./src/ui/design.css', import.meta.url), 'utf8') }
   ],
   shortcuts: {
     card: 'rounded-[24px] border border-white/70 bg-bg-secondary p-5 shadow-[0_22px_50px_rgba(15,39,64,0.08)] backdrop-blur-xl sm:p-6',

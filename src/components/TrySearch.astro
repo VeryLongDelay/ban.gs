@@ -2,7 +2,7 @@
   id="try-search-form"
   action="/"
   method="get"
-  class="rounded-[28px] border border-white/80 bg-white/88 p-3 shadow-[0_18px_40px_rgba(15,39,64,0.08)]"
+  class="search-form"
 >
   <label for="try-query" class="sr-only">Try a search</label>
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -13,7 +13,7 @@
         name="q"
         autocomplete="off"
         spellcheck="false"
-        placeholder="Try: !gh react, !w saturn, or plain keywords search"
+        placeholder="Enter a bang or search query"
         aria-label="Try a search"
         class="input-field min-w-0 flex-1 pr-4 sm:pr-32"
       />
@@ -45,6 +45,6 @@
         </kbd>
       </div>
     </div>
-    <button type="submit" class="btn-primary w-full sm:w-auto sm:min-w-[7rem]"> Search </button>
+    <button type="submit" class="btn-primary search-submit"> Search </button>
   </div>
 </form>

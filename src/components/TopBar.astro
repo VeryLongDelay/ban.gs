@@ -1,5 +1,5 @@
 ---
-import { SITE_TAGLINE, SITE_TITLE } from '../config/site';
+import { SITE_TITLE } from '../config/site';
 import iconSvg from '../ui/icon.svg?raw';
 import ThemeSwitch from './ThemeSwitch.astro';
 
@@ -20,52 +20,20 @@ const links = [
 ];
 ---
 
-<header
-  class="card mb-6 flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
->
-  <a
-    href="/"
-    class="group flex items-center gap-3 no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/70 focus-visible:ring-offset-3 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950"
-    aria-label={`Go to ${SITE_TITLE} home`}
-  >
-    <div
-      class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white/72 p-0.5 shadow-[0_12px_24px_rgba(37,99,235,0.14)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:border-primary-300/60 hover:shadow-[0_20px_40px_rgba(37,99,235,0.22)] active:translate-y-0 active:scale-[0.98] dark:border-white/12 dark:bg-[rgba(15,23,42,0.5)] dark:hover:border-white/18 dark:hover:bg-[rgba(15,23,42,0.64)]"
-      aria-hidden="true"
-    >
-      <div
-        class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-      >
-        <div
-          class="absolute inset-[-45%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_180deg_at_50%_50%,rgba(59,130,246,0)_0deg,rgba(59,130,246,0.26)_120deg,rgba(168,85,247,0.3)_230deg,rgba(59,130,246,0)_360deg)]"
-        >
-        </div>
-      </div>
-
-      <div
-        class="pointer-events-none absolute inset-0 translate-x-[-140%] bg-[linear-gradient(110deg,transparent_0%,rgba(255,255,255,0.16)_44%,rgba(255,255,255,0.5)_50%,rgba(255,255,255,0.16)_56%,transparent_100%)] opacity-0 transition-all duration-700 group-hover:translate-x-[140%] group-hover:opacity-100 dark:bg-[linear-gradient(110deg,transparent_0%,rgba(255,255,255,0.05)_44%,rgba(255,255,255,0.16)_50%,rgba(255,255,255,0.05)_56%,transparent_100%)]"
-      >
-      </div>
-
-      <div
-        class="relative z-10 h-full w-full overflow-hidden rounded-[0.95rem] [&_svg]:block [&_svg]:h-full [&_svg]:w-full [&_svg]:transition-transform [&_svg]:duration-500 [&_svg]:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[&_svg]:-translate-y-[1px] group-hover:[&_svg]:rotate-[6deg] group-hover:[&_svg]:scale-[1.08]"
-        set:html={iconSvg}
-      />
-    </div>
-
-    <div>
-      <p class="font-display text-lg font-700 tracking-tight text-text">{SITE_TITLE}</p>
-      <p class="text-sm text-text-secondary">{SITE_TAGLINE}</p>
-    </div>
+<header class="site-header">
+  <a href="/" class="site-brand" aria-label={`Go to ${SITE_TITLE} home`}>
+    <span class="brand-mark" aria-hidden="true" set:html={iconSvg} />
+    <span class="brand-name">{SITE_TITLE}</span>
   </a>
 
-  <nav class="flex flex-wrap items-center gap-2 text-sm">
+  <nav class="site-nav">
     {
       links.map(link => {
         const active = link.match.includes(currentPath);
         return (
           <a
             href={link.href}
-            class={`btn no-underline ${active ? 'border-primary-300 bg-primary-50/80 text-primary-700' : ''}`}
+            class={`nav-link ${active ? "is-active" : ""}`}
             aria-current={active ? 'page' : undefined}
           >
             {link.label}
@@ -78,7 +46,7 @@ const links = [
         <a
           href={settingsHref}
           id="gear-btn"
-          class="btn flex items-center gap-2 no-underline"
+          class="nav-link settings-link"
           aria-label="Open settings"
         >
           <svg

@@ -25,6 +25,10 @@ export function showSearchExamples(): void {
     .sort((a, b) => b.score - a.score)
     .slice(0, count);
 
+  for (const item of items) {
+    item.classList.add('hidden');
+  }
+
   for (const { item } of selected) {
     item.classList.remove('hidden');
   }
