@@ -24,8 +24,8 @@ pnpm run test:e2e   # run Playwright end-to-end tests (build + browser run)
 pnpm run clean      # remove dist/
 
 # Cloudflare Pages (requires Wrangler login / project config)
-pnpm run deploy     # codegen --from-merged + build + wrangler pages deploy dist
-pnpm run preview    # codegen --from-merged + build + wrangler pages dev
+pnpm run deploy     # build (refreshes stale bang artifacts) + wrangler pages deploy dist
+pnpm run preview    # build (generates missing bang artifacts) + wrangler pages dev
 
 # Astro only (writes `.astro-build/`; production HTML still goes through `build` / `dev`)
 pnpm run build:astro
@@ -179,7 +179,7 @@ On **self-hosted** (Docker/Railway via `start.ts`), the Node server sets headers
 7. **`dist/_headers`** — Regenerated with per-route CSP (script hashes from inline `<script>` blocks in the built HTML) plus `Content-Type` for `/opensearch.xml`.
 8. **Pre-compress** — Qualifying static assets get Brotli-compressed `.br` siblings. The production server serves `.br` when the client supports it, falling back to uncompressed.
 
-If generated bang artifacts are missing, both `pnpm run build` and `pnpm run profile` automatically run `pnpm run codegen --from-merged` first.
+Build and profile regenerate bang artifacts when missing or when the merged data or generator changes. Preview and deploy use the build freshness check.
 
 ## Frecency
 

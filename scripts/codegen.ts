@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { type BrotliOptions, brotliCompress, constants as zlibConstants } from 'node:zlib';
 import { transformSync } from 'esbuild';
@@ -42,11 +43,21 @@ const KAGI_BANGS_PATH = `${DATA_DIR}/kagi.json`;
 const CUSTOM_BANGS_PATH = `${DATA_DIR}/custom-bangs.json`;
 const MERGED_BANGS_PATH = `${DATA_DIR}/bangs.json`;
 const GENERATED_OUT_DIR = 'src/generated';
+const GENERATION_STAMP = `${GENERATED_OUT_DIR}/bangs-fingerprint`;
+
+async function bangFingerprint(): Promise<string> {
+  const hash = createHash('sha256');
+  for (const file of [MERGED_BANGS_PATH, 'scripts/codegen.ts', 'src/shared/trie.ts']) {
+    hash.update(await readFile(file));
+  }
+  return hash.digest('hex');
+}
 
 const DDG_SOURCE_URL = 'https://duckduckgo.com/bang.js';
 const KAGI_SOURCE_URL = 'https://raw.githubusercontent.com/kagisearch/bangs/main/data/bangs.json';
 
 export async function ensureGeneratedBangData(fromMerged = true): Promise<void> {
+  const fingerprint = await bangFingerprint();
   const missing: string[] = [];
   for (const file of GENERATED_BANG_DATA_FILES) {
     if (!(await pathExists(file))) {
@@ -54,12 +65,13 @@ export async function ensureGeneratedBangData(fromMerged = true): Promise<void> 
     }
   }
 
-  if (missing.length === 0) {
+  const saved = await readFile(GENERATION_STAMP, 'utf8').catch(() => '');
+  if (missing.length === 0 && saved === fingerprint) {
     return;
   }
 
   const mode = fromMerged ? ' --from-merged' : '';
-  console.warn(`Generated bang data missing (${missing.join(', ')}). Running codegen${mode}...`);
+  console.warn(`Generated bang data missing or outdated. Running codegen${mode}...`);
   await runCodegen({ fromMerged });
 
   for (const file of GENERATED_BANG_DATA_FILES) {
@@ -1009,6 +1021,7 @@ export async function runCodegen(options: CodegenOptions = {}): Promise<void> {
   const artifacts = await buildGeneratedArtifacts(bangs);
   await writeGeneratedArtifacts(GENERATED_OUT_DIR, artifacts);
   await writeGeneratedDeclarations(GENERATED_OUT_DIR);
+  await writeFile(GENERATION_STAMP, await bangFingerprint());
   console.log(`Generated ${bangs.length} bangs in ${GENERATED_OUT_DIR}/`);
 }
 
