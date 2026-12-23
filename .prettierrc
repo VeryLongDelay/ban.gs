@@ -9,6 +9,13 @@
   "plugins": ["prettier-plugin-astro"],
   "overrides": [
     {
+      "files": "*.svg",
+      "options": {
+        "parser": "html",
+        "tabWidth": 2
+      }
+    },
+    {
       "files": "*.astro",
       "options": {
         "parser": "astro"

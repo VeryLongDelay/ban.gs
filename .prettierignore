@@ -45,4 +45,3 @@ docs/generated/
 
 # Prettier-unsupported or problematic formats
 *.html
-*.svg

@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
   <g fill="currentColor">
-    <path fill-rule="evenodd" d="M9 32 43 13 38 51 25 40 19 45 20 36 9 34a1 1 0 0 1 0-2Zm13 3 15-15-10 19-5-4Z"/>
-    <path d="M49 15h7l-2 24h-5l-1-23a1 1 0 0 1 1-1Zm2.5 28a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/>
+    <path
+      fill-rule="evenodd"
+      d="M9 32 43 13 38 51 25 40 19 45 20 36 9 34a1 1 0 0 1 0-2Zm13 3 15-15-10 19-5-4Z"
+    />
+    <path d="M49 15h7l-2 24h-5l-1-23a1 1 0 0 1 1-1Zm2.5 28a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
   </g>
 </svg>
