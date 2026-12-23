@@ -169,7 +169,7 @@ const jsonLd = {
         const hasQuery = location.search.startsWith('?q=') || location.search.includes('&q=');
         const query = hasQuery ? new URLSearchParams(location.search).get('q') : null;
 
-        if (searchEntrypoint && query && !navigator.serviceWorker.controller) {
+        if (searchEntrypoint && query) {
           navigator.serviceWorker.addEventListener(
             'message',
             e => {
@@ -179,16 +179,24 @@ const jsonLd = {
             },
             { once: true }
           );
-          navigator.serviceWorker.addEventListener(
-            'controllerchange',
-            () => {
-              navigator.serviceWorker.controller?.postMessage({
-                type: 'redirect',
-                query
-              });
-            },
-            { once: true }
-          );
+          const sendRedirect = () => {
+            navigator.serviceWorker.controller?.postMessage({
+              type: 'redirect',
+              query
+            });
+          };
+          if (navigator.serviceWorker.controller) {
+            sendRedirect();
+          } else {
+            navigator.serviceWorker.addEventListener('controllerchange', sendRedirect, {
+              once: true
+            });
+            navigator.serviceWorker.ready.then(registration => {
+              if (!navigator.serviceWorker.controller) {
+                registration.active?.postMessage({ type: 'claim' });
+              }
+            });
+          }
         }
 
         navigator.serviceWorker.register('/sw.js').then(reg => {
