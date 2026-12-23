@@ -10,34 +10,34 @@ export function createSiteJsonLd() {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_TITLE,
-        alternateName: SITE_TITLE,
-        description: OG_DESCRIPTION,
-        image: OG_IMAGE_URL,
-        inLanguage: 'en-US',
-        potentialAction: {
+        'url': SITE_URL,
+        'name': SITE_TITLE,
+        'alternateName': SITE_TITLE,
+        'description': OG_DESCRIPTION,
+        'image': OG_IMAGE_URL,
+        'inLanguage': 'en-US',
+        'potentialAction': {
           '@type': 'SearchAction',
-          target: `${SITE_URL}/?q={search_term_string}`,
+          'target': `${SITE_URL}/?q={search_term_string}`,
           'query-input': 'required name=search_term_string'
         }
       },
       {
         '@type': 'SoftwareApplication',
         '@id': `${SITE_URL}/#app`,
-        name: SITE_TITLE,
-        applicationCategory: 'BrowserApplication',
-        operatingSystem: 'Web',
-        url: SITE_URL,
-        image: OG_IMAGE_URL,
-        description: OG_DESCRIPTION,
-        offers: {
+        'name': SITE_TITLE,
+        'applicationCategory': 'BrowserApplication',
+        'operatingSystem': 'Web',
+        'url': SITE_URL,
+        'image': OG_IMAGE_URL,
+        'description': OG_DESCRIPTION,
+        'offers': {
           '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD'
+          'price': '0',
+          'priceCurrency': 'USD'
         },
-        isAccessibleForFree: true,
-        featureList: [
+        'isAccessibleForFree': true,
+        'featureList': [
           'Bang redirects',
           'Local-first search shortcuts',
           'Privacy-preserving local stats',

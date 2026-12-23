@@ -1,5 +1,5 @@
 ---
-import TrySearch from "./TrySearch.astro";
+import TrySearch from './TrySearch.astro';
 
 interface Props {
   settingsHref?: string;
@@ -7,65 +7,85 @@ interface Props {
   dailyRotation?: boolean;
 }
 
-const { settingsHref = "/#settings", exampleCount = 3, dailyRotation = true } = Astro.props;
+const { settingsHref = '/#settings', exampleCount = 3, dailyRotation = true } = Astro.props;
 
 const examples = [
-  { href: "/?q=!gh%20react", label: "!gh react" },
-  { href: "/?q=!gh%20astro", label: "!gh astro" },
-  { href: "/?q=!gh%20cloudflare%20workers", label: "!gh cloudflare workers" },
-  { href: "/?q=!npm%20typescript", label: "!npm typescript" },
-  { href: "/?q=!npm%20astro", label: "!npm astro" },
-  { href: "/?q=!mdn%20fetch%20api", label: "!mdn fetch api" },
-  { href: "/?q=!mdn%20service%20worker", label: "!mdn service worker" },
-  { href: "/?q=!so%20astro%20props", label: "!so astro props" },
-  { href: "/?q=!w%20saturn", label: "!w saturn" },
-  { href: "/?q=!w%20cloudflare", label: "!w cloudflare" },
-  { href: "/?q=!w%20pokemon", label: "!w pokemon" },
-  { href: "/?q=!ddg%20privacy%20search", label: "!ddg privacy search" },
-  { href: "/?q=!g%20why%20is%20the%20sky%20blue", label: "!g why is the sky blue" },
-  { href: "/?q=!yt%20lofi%20coding", label: "!yt lofi coding" },
-  { href: "/?q=!yt%20astro%20tutorial", label: "!yt astro tutorial" },
-  { href: "/?q=!yt%20cat%20videos", label: "!yt cat videos" },
-  { href: "/?q=!imdb%20interstellar", label: "!imdb interstellar" },
-  { href: "/?q=!imdb%20oppenheimer", label: "!imdb oppenheimer" },
-  { href: "/?q=!maps%20vancouver%20coffee", label: "!maps vancouver coffee" },
-  { href: "/?q=!maps%20new%20york%20city%20parks", label: "!maps new york city parks" },
-  { href: "/?q=!maps%20sushi%20near%20me", label: "!maps sushi near me" },
-  { href: "/?q=!amz%20mechanical%20keyboard", label: "!amz mechanical keyboard" },
-  { href: "/?q=!amz%20usb%20c%20cable", label: "!amz usb c cable" },
-  { href: "/?q=!ebay%20pokemon%20cards", label: "!ebay pokemon cards" },
-  { href: "/?q=!r%20selfhosted", label: "!r selfhosted" },
-  { href: "/?q=!r%20webdev", label: "!r webdev" },
-  { href: "/?q=!r%20astrojs", label: "!r astrojs" },
-  { href: "/?q=best%20dns%20providers", label: "best dns providers" },
-  { href: "/?q=how%20service%20workers%20cache", label: "service worker cache" },
-  { href: "/?q=cheap%20cloud%20hosting", label: "cheap cloud hosting" },
-  { href: "/?q=things%20to%20do%20in%20toronto", label: "things to do in toronto" },
-  { href: "/?q=random%20trivia%20questions", label: "random trivia questions" }
+  { href: '/?q=!gh%20react', label: '!gh react' },
+  { href: '/?q=!gh%20astro', label: '!gh astro' },
+  { href: '/?q=!gh%20cloudflare%20workers', label: '!gh cloudflare workers' },
+  { href: '/?q=!npm%20typescript', label: '!npm typescript' },
+  { href: '/?q=!npm%20astro', label: '!npm astro' },
+  { href: '/?q=!mdn%20fetch%20api', label: '!mdn fetch api' },
+  { href: '/?q=!mdn%20service%20worker', label: '!mdn service worker' },
+  { href: '/?q=!so%20astro%20props', label: '!so astro props' },
+  { href: '/?q=!w%20saturn', label: '!w saturn' },
+  { href: '/?q=!w%20cloudflare', label: '!w cloudflare' },
+  { href: '/?q=!w%20pokemon', label: '!w pokemon' },
+  { href: '/?q=!ddg%20privacy%20search', label: '!ddg privacy search' },
+  { href: '/?q=!g%20why%20is%20the%20sky%20blue', label: '!g why is the sky blue' },
+  { href: '/?q=!yt%20lofi%20coding', label: '!yt lofi coding' },
+  { href: '/?q=!yt%20astro%20tutorial', label: '!yt astro tutorial' },
+  { href: '/?q=!yt%20cat%20videos', label: '!yt cat videos' },
+  { href: '/?q=!imdb%20interstellar', label: '!imdb interstellar' },
+  { href: '/?q=!imdb%20oppenheimer', label: '!imdb oppenheimer' },
+  { href: '/?q=!maps%20vancouver%20coffee', label: '!maps vancouver coffee' },
+  { href: '/?q=!maps%20new%20york%20city%20parks', label: '!maps new york city parks' },
+  { href: '/?q=!maps%20sushi%20near%20me', label: '!maps sushi near me' },
+  { href: '/?q=!amz%20mechanical%20keyboard', label: '!amz mechanical keyboard' },
+  { href: '/?q=!amz%20usb%20c%20cable', label: '!amz usb c cable' },
+  { href: '/?q=!ebay%20pokemon%20cards', label: '!ebay pokemon cards' },
+  { href: '/?q=!r%20selfhosted', label: '!r selfhosted' },
+  { href: '/?q=!r%20webdev', label: '!r webdev' },
+  { href: '/?q=!r%20astrojs', label: '!r astrojs' },
+  { href: '/?q=best%20dns%20providers', label: 'best dns providers' },
+  { href: '/?q=how%20service%20workers%20cache', label: 'service worker cache' },
+  { href: '/?q=cheap%20cloud%20hosting', label: 'cheap cloud hosting' },
+  { href: '/?q=things%20to%20do%20in%20toronto', label: 'things to do in toronto' },
+  { href: '/?q=random%20trivia%20questions', label: 'random trivia questions' }
 ];
 ---
 
 <section class="home-search" aria-label="Search">
   <TrySearch />
-  <p class="search-note">Your queries stay on your device. Manage your default engine in <a href={settingsHref}>Settings</a>.</p>
+  <p class="search-note">
+    Your queries stay on your device. Manage your default engine in{' '}
+    <a href={settingsHref}>Settings</a>.
+  </p>
 </section>
 
 <section class="home-hero">
   <div class="hero-heading">
-    <p class="eyebrow"><span class="status-dot"></span> Local-first search</p>
-    <h1>Search anywhere<br class="hero-break" /> with <a href="https://duckduckgo.com/bangs" target="_blank" rel="noreferrer">!bangs</a></h1>
-    <p class="hero-description">Jump straight to the sites you search. Type a bang and your query, or use your default search engine.</p>
+    <p class="eyebrow">
+      <span class="status-dot"></span> Local-first search
+    </p>
+    <h1>
+      Search anywhere
+      <br class="hero-break" /> with{' '}
+      <a href="https://duckduckgo.com/bangs" target="_blank" rel="noreferrer">
+        !bangs
+      </a>
+    </h1>
+    <p class="hero-description">
+      Jump straight to the sites you search. Type a bang and your query, or use your default search
+      engine.
+    </p>
   </div>
   <div class="route-example" aria-label="Example of a bang redirect">
     <p class="eyebrow">How it works</p>
     <div class="route-step">
       <span class="route-step-label">You type</span>
-      <code><strong>!gh</strong> react</code>
+      <code>
+        <strong>!gh</strong> react
+      </code>
     </div>
-    <div class="route-connector" aria-hidden="true">↓</div>
+    <div class="route-connector" aria-hidden="true">
+      ↓
+    </div>
     <div class="route-step">
       <span class="route-step-label">Search on</span>
-      <span class="route-destination">GitHub <span aria-hidden="true">↗</span></span>
+      <span class="route-destination">
+        GitHub <span aria-hidden="true">↗</span>
+      </span>
     </div>
   </div>
 </section>
@@ -76,21 +96,25 @@ const examples = [
       <p class="eyebrow">Explore</p>
       <h2 id="examples-heading">Try an example</h2>
     </div>
-    <a class="directory-link" href="/bangs">Browse all bangs <span aria-hidden="true">↗</span></a>
+    <a class="directory-link" href="/bangs">
+      Browse all bangs <span aria-hidden="true">↗</span>
+    </a>
   </div>
   <div
     id="example-list"
     data-count={exampleCount}
-    data-daily-rotation={dailyRotation ? "true" : "false"}
+    data-daily-rotation={dailyRotation ? 'true' : 'false'}
     class="example-list"
   >
     {examples.map((example, index) => (
-      <a href={example.href} class={`example-item ${index < exampleCount ? "" : "hidden"}`}>{example.label}</a>
+      <a href={example.href} class={`example-item ${index < exampleCount ? '' : 'hidden'}`}>
+        {example.label}
+      </a>
     ))}
   </div>
 </section>
 
 <script>
-  import { showSearchExamples } from "../ui/try-search-examples";
+  import { showSearchExamples } from '../ui/try-search-examples';
   showSearchExamples();
 </script>

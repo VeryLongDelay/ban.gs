@@ -106,7 +106,7 @@ ban.gs/
 │       ├── opensearch.xml     # OpenSearch descriptor (copied/served per target)
 │       └── _headers           # Dev/static host header hints (opensearch content-type)
 ├── astro.config.mjs           # Astro static site config
-├── biome.jsonc                # Biome lint + format config
+├── .prettierrc                # Prettier format config
 ├── .dockerignore              # Files excluded from Docker build context
 ├── Dockerfile                 # Multi-stage Docker build
 ├── package.json

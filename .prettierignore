@@ -10,6 +10,15 @@ coverage/
 
 # Dependencies and caches
 node_modules/
+.agents/
+.agent/
+.codex/
+.astro/
+.astro-build/
+.wrangler/
+.vitest/
+test-results/
+data/bangs.json
 .cache/
 .parcel-cache/
 

@@ -11,9 +11,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   <div class="grid gap-4 lg:grid-cols-[minmax(300px,0.72fr)_minmax(0,1fr)]">
     <aside class="card h-fit p-5 sm:p-6">
       <p class="text-xs font-700 uppercase tracking-[0.24em] text-primary-700">Privacy</p>
-      <h1
-        class="mt-2 max-w-[11ch] font-display text-[2.4rem] font-800 leading-[0.95] tracking-[-0.05em] text-text sm:text-[2.9rem]"
-      >
+      <h1 class="mt-2 max-w-[11ch] font-display text-[2.4rem] font-800 leading-[0.95] tracking-[-0.05em] text-text sm:text-[2.9rem]">
         What stays on your machine
       </h1>
       <p class="mt-4 max-w-[32ch] text-sm leading-7 text-text-secondary">
@@ -53,10 +51,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <section class="card">
         <h2 class="section-title mb-2">Core redirects</h2>
         <p class="max-w-[70ch] text-sm leading-7 text-text-secondary">
-          ban.gs is not meant to sit in the middle of every search. The normal path is: your
-          browser loads the local redirect logic, the service worker resolves the bang on your
-          device, then your browser goes straight to the final destination. That means ban.gs is
-          not reading your search terms on a remote redirect server for the core feature.
+          ban.gs is not meant to sit in the middle of every search. The normal path is: your browser
+          loads the local redirect logic, the service worker resolves the bang on your device, then
+          your browser goes straight to the final destination. That means ban.gs is not reading your
+          search terms on a remote redirect server for the core feature.
         </p>
         <p class="mt-3 max-w-[70ch] text-sm leading-7 text-text-secondary">
           That does not mean a search disappears into the void. The destination you choose, such as
@@ -72,8 +70,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           support or OpenSearch suggestion requests, the browser loads suggestions from DuckDuckGo.
         </p>
         <p class="mt-3 max-w-[70ch] text-sm leading-7 text-text-secondary">
-          That means suggestion traffic may touch the hosted site. This is optional behavior tied to suggestions,
-          not the core !bang redirect itself. You can disable suggestions in settings or by editing out the DuckDuckGo <code>suggest</code> endpoint.
+          That means suggestion traffic may touch the hosted site. This is optional behavior tied to
+          suggestions, not the core !bang redirect itself. You can disable suggestions in settings
+          or by editing out the DuckDuckGo <code>suggest</code> endpoint.
         </p>
       </section>
 
@@ -112,10 +111,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             a remote activity dashboard for you.
           </p>
           <p class="max-w-[70ch] text-sm leading-7 text-text-secondary">
-            The hosted site does run on <a href="https://workers.cloudflare.com/" target="_blank">Cloudflare</a>. Like most hosting platforms, that
-            infrastructure can expose coarse aggregate request metrics at the platform level. That
-            is operational hosting metadata, not a product analytics feature built into the search
-            experience.
+            The hosted site does run on{' '}
+            <a href="https://workers.cloudflare.com/" target="_blank">
+              Cloudflare
+            </a>
+            . Like most hosting platforms, that infrastructure can expose coarse aggregate request
+            metrics at the platform level. That is operational hosting metadata, not a product
+            analytics feature built into the search experience.
           </p>
         </div>
       </section>
@@ -124,9 +126,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <h2 class="section-title mb-2">Practical boundaries</h2>
         <div class="grid gap-3">
           <p class="max-w-[70ch] text-sm leading-7 text-text-secondary">
-            Privacy here is specific: ban.gs tries to avoid being the extra party in the middle of
-            a bang redirect. It does not make the destination search engine private, it does not
-            hide your IP from the site you open, and it does not replace the privacy choices of your
+            Privacy here is specific: ban.gs tries to avoid being the extra party in the middle of a
+            bang redirect. It does not make the destination search engine private, it does not hide
+            your IP from the site you open, and it does not replace the privacy choices of your
             browser, DNS, VPN, or network.
           </p>
           <p class="max-w-[70ch] text-sm leading-7 text-text-secondary">

@@ -6,7 +6,6 @@ import { $ } from './dom';
 import { setupModal } from './modal';
 
 const db = new DB();
-// biome-ignore lint/complexity/noUselessStringRaw: ascii art
 const CONSOLE_ICON_ASCII = String.raw`
 ##########################
 ##########################

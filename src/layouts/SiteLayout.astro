@@ -1,8 +1,8 @@
 ---
-import SettingsModal from "../components/SettingsModal.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import TopBar from "../components/TopBar.astro";
-import TrySearch from "../components/TrySearch.astro";
+import SettingsModal from '../components/SettingsModal.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import TopBar from '../components/TopBar.astro';
+import TrySearch from '../components/TrySearch.astro';
 import {
   getCanonicalUrl,
   getSettingsHref,
@@ -11,15 +11,15 @@ import {
   SITE_TAGLINE,
   SITE_TITLE,
   SITE_URL,
-  TWITTER_SITE,
-} from "../config/site";
-import baseJsonLdText from "../ui/assets/site.jsonld?raw";
+  TWITTER_SITE
+} from '../config/site';
+import baseJsonLdText from '../ui/assets/site.jsonld?raw';
 
 interface Props {
   currentPath: string;
   description: string;
   title: string;
-  pageScript?: "app" | "bangs" | "stats";
+  pageScript?: 'app' | 'bangs' | 'stats';
   showSettingsButton?: boolean;
   showTrySearch?: boolean;
   registerServiceWorker?: boolean;
@@ -34,7 +34,7 @@ const {
   showSettingsButton = true,
   showTrySearch = true,
   registerServiceWorker = false,
-  searchEntrypoint = false,
+  searchEntrypoint = false
 } = Astro.props;
 
 const tagline = SITE_TAGLINE;
@@ -47,27 +47,27 @@ const canonicalUrl = getCanonicalUrl(currentPath);
 const baseJsonLd = JSON.parse(baseJsonLdText);
 const jsonLd = {
   ...baseJsonLd,
-  "@graph": [
-    ...baseJsonLd["@graph"],
+  '@graph': [
+    ...baseJsonLd['@graph'],
     {
-      "@type": "WebPage",
-      "@id": `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: title,
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      'url': canonicalUrl,
+      'name': title,
       description,
-      isPartOf: {
-        "@id": `${siteUrl}/#website`,
+      'isPartOf': {
+        '@id': `${siteUrl}/#website`
       },
-      about: {
-        "@id": `${siteUrl}/#app`,
+      'about': {
+        '@id': `${siteUrl}/#app`
       },
-      primaryImageOfPage: {
-        "@type": "ImageObject",
-        url: ogImageUrl,
+      'primaryImageOfPage': {
+        '@type': 'ImageObject',
+        'url': ogImageUrl
       },
-      inLanguage: "en-US",
-    },
-  ],
+      'inLanguage': 'en-US'
+    }
+  ]
 };
 ---
 
@@ -115,32 +115,28 @@ const jsonLd = {
     />
     <meta name="theme-color" content="#f4f8fc" />
     <script is:inline>
-      "use strict";
+      'use strict';
       (() => {
         try {
-          const theme = localStorage.getItem("theme");
-          if (theme === "dark" || theme === "light") {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'dark' || theme === 'light') {
             document.documentElement.dataset.theme = theme;
             document.documentElement.style.colorScheme = theme;
           } else {
-            document.documentElement.dataset.theme = "dark";
-            document.documentElement.style.colorScheme = "dark";
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.style.colorScheme = 'dark';
           }
         } catch {
           // ignore storage failures before app boot
-          document.documentElement.dataset.theme = "dark";
-          document.documentElement.style.colorScheme = "dark";
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.style.colorScheme = 'dark';
         }
       })();
     </script>
   </head>
   <body>
-    <div
-      class="relative min-h-screen px-5 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-6 lg:px-8"
-    >
-      <div
-        class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1180px] flex-col"
-      >
+    <div class="relative min-h-screen px-5 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-6 lg:px-8">
+      <div class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1180px] flex-col">
         <TopBar
           currentPath={currentPath}
           settingsHref={settingsHref}
@@ -166,57 +162,49 @@ const jsonLd = {
     <script type="module" src="/theme.js"></script>
     {(showTrySearch || showSettingsButton) && <script type="module" src="/app.js"></script>}
     {pageScript && <script type="module" src={`/${pageScript}.js`}></script>}
-    {
-      registerServiceWorker && (
-        <script is:inline define:vars={{ searchEntrypoint }}>
-          "use strict";
-          if ("serviceWorker" in navigator) {
-            const hadController = !!navigator.serviceWorker.controller;
-            const hasQuery =
-              location.search.startsWith("?q=") ||
-              location.search.includes("&q=");
-            const query = hasQuery
-              ? new URLSearchParams(location.search).get("q")
-              : null;
+    {registerServiceWorker && <script is:inline define:vars={{ searchEntrypoint }}>
+      'use strict';
+      if ('serviceWorker' in navigator) {
+        const hadController = !!navigator.serviceWorker.controller;
+        const hasQuery = location.search.startsWith('?q=') || location.search.includes('&q=');
+        const query = hasQuery ? new URLSearchParams(location.search).get('q') : null;
 
-            if (searchEntrypoint && query && !navigator.serviceWorker.controller) {
-              navigator.serviceWorker.addEventListener(
-                "message",
-                (e) => {
-                  if (e.data?.url) {
-                    location.replace(e.data.url);
-                  }
-                },
-                { once: true }
-              );
-              navigator.serviceWorker.addEventListener(
-                "controllerchange",
-                () => {
-                  navigator.serviceWorker.controller?.postMessage({
-                    type: "redirect",
-                    query,
-                  });
-                },
-                { once: true }
-              );
-            }
-
-            navigator.serviceWorker.register("/sw.js").then((reg) => {
-              reg.addEventListener("updatefound", () => {
-                const sw = reg.installing;
-                if (!sw) {
-                  return;
-                }
-                sw.addEventListener("statechange", () => {
-                  if (sw.state === "activated" && hadController) {
-                    location.reload();
-                  }
-                });
+        if (searchEntrypoint && query && !navigator.serviceWorker.controller) {
+          navigator.serviceWorker.addEventListener(
+            'message',
+            e => {
+              if (e.data?.url) {
+                location.replace(e.data.url);
+              }
+            },
+            { once: true }
+          );
+          navigator.serviceWorker.addEventListener(
+            'controllerchange',
+            () => {
+              navigator.serviceWorker.controller?.postMessage({
+                type: 'redirect',
+                query
               });
+            },
+            { once: true }
+          );
+        }
+
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const sw = reg.installing;
+            if (!sw) {
+              return;
+            }
+            sw.addEventListener('statechange', () => {
+              if (sw.state === 'activated' && hadController) {
+                location.reload();
+              }
             });
-          }
-        </script>
-      )
-    }
+          });
+        });
+      }
+    </script>}
   </body>
 </html>

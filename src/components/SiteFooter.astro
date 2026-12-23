@@ -1,21 +1,22 @@
 ---
-import { SITE_TITLE } from "../config/site";
+import { SITE_TITLE } from '../config/site';
 ---
 
-<footer
-  class="card mt-2 flex flex-col gap-3 px-5 py-4 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6"
->
+<footer class="card mt-2 flex flex-col gap-3 px-5 py-4 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
   <a href="/" class="footer-brand" aria-label={`Go to ${SITE_TITLE} home`}>
     <img src="/icon.svg" alt="" width="32" height="32" />
     <span>{SITE_TITLE}</span>
   </a>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-    <span><a href="/privacy" target="_blank">Queries never leave your device</a>.</span>
+    <span>
+      <a href="/privacy" target="_blank">
+        Queries never leave your device
+      </a>
+      .
+    </span>
     <span class="hidden opacity-40 sm:inline">&middot;</span>
     <span class="inline-flex items-center gap-2">
-      <span
-        class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(188,82,238,0.12)] text-[0.875rem] text-[#9a3dd1] shadow-[inset_0_1px_0_rgba(255,255,255,0.36)] dark:bg-[rgba(188,82,238,0.16)] dark:text-[#d6a9f2]"
-      >
+      <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(188,82,238,0.12)] text-[0.875rem] text-[#9a3dd1] shadow-[inset_0_1px_0_rgba(255,255,255,0.36)] dark:bg-[rgba(188,82,238,0.16)] dark:text-[#d6a9f2]">
         <svg
           role="img"
           viewBox="0 0 24 24"
@@ -33,19 +34,23 @@ import { SITE_TITLE } from "../config/site";
           <path
             name="small-ai-star-top"
             d="M19 2l.55 1.7a1.2 1.2 0 0 0 .75.75L22 5l-1.7.55a1.2 1.2 0 0 0-.75.75L19 8l-.55-1.7a1.2 1.2 0 0 0-.75-.75L16 5l1.7-.55a1.2 1.2 0 0 0 .75-.75L19 2z"
-            opacity=".65"></path>
+            opacity=".65"
+          ></path>
           <path
             name="small-ai-star-bottom"
             d="M18.5 16l.45 1.35a1 1 0 0 0 .7.7L21 18.5l-1.35.45a1 1 0 0 0-.7.7L18.5 21l-.45-1.35a1 1 0 0 0-.7-.7L16 18.5l1.35-.45a1 1 0 0 0 .7-.7L18.5 16z"
           ></path>
         </svg>
       </span>
-      <span><a href="/ai" target="_blank">Mostly coded by humans</a>.</span>
+      <span>
+        <a href="/ai" target="_blank">
+          Mostly coded by humans
+        </a>
+        .
+      </span>
     </span>
     <span class="inline-flex items-center gap-2">
-      <span
-        class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/76 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_1px_2px_rgba(15,39,64,0.06)] dark:bg-white/8 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-      >
+      <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/76 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_1px_2px_rgba(15,39,64,0.06)] dark:bg-white/8 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="3.94 0 40.12 48"
@@ -79,21 +84,34 @@ import { SITE_TITLE } from "../config/site";
             name="cloudflare-pages-mark"
             fill="url(#cloudflare-pages-gradient)"
             d="M32.67 40H19l-1.66-3.12 23-34 3.62 1.5L39.42 28H53l1.68 3.09-22 34-3.66-1.4zM15.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"
-            transform="translate(-3.777 -2.222)scale(.77158)"></path>
+            transform="translate(-3.777 -2.222)scale(.77158)"
+          ></path>
         </svg>
       </span>
       <span>
-        Deploys on <a href="https://pages.cloudflare.com/" target="_blank">Cloudflare</a>.
+        Deploys on{' '}
+        <a href="https://pages.cloudflare.com/" target="_blank">
+          Cloudflare
+        </a>
+        .
       </span>
     </span>
   </div>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-    <a href="/stats" class="font-600">Stats</a>
+    <a href="/stats" class="font-600">
+      Stats
+    </a>
     <span class="hidden opacity-40 sm:inline">&middot;</span>
-    <a href="/privacy" class="font-600">Privacy</a>
+    <a href="/privacy" class="font-600">
+      Privacy
+    </a>
     <span class="hidden opacity-40 sm:inline">&middot;</span>
-    <a href="/contact" class="font-600">Contact</a>
+    <a href="/contact" class="font-600">
+      Contact
+    </a>
     <span class="hidden opacity-40 sm:inline">&middot;</span>
-    <a href="https://github.com/bxio/ban.gs" class="font-600">Source code</a>
+    <a href="https://github.com/bxio/ban.gs" class="font-600">
+      Source code
+    </a>
   </div>
 </footer>

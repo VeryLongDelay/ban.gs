@@ -12,24 +12,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 >
   <section class="grid gap-4 lg:grid-cols-[minmax(0,0.92fr)_minmax(300px,0.68fr)]">
     <div class="card overflow-hidden p-0">
-      <div
-        class="relative overflow-hidden bg-linear-to-br from-slate-950 via-slate-900 to-blue-950 px-5 py-6 text-white sm:px-6 sm:py-7"
-      >
-        <div
-          class="absolute right-[-64px] top-[-72px] h-40 w-40 rounded-full bg-blue-400/18 blur-3xl"
-        >
-        </div>
-        <div
-          class="absolute bottom-[-48px] left-[18%] h-28 w-28 rounded-full bg-cyan-300/12 blur-3xl"
-        >
-        </div>
+      <div class="relative overflow-hidden bg-linear-to-br from-slate-950 via-slate-900 to-blue-950 px-5 py-6 text-white sm:px-6 sm:py-7">
+        <div class="absolute right-[-64px] top-[-72px] h-40 w-40 rounded-full bg-blue-400/18 blur-3xl"></div>
+        <div class="absolute bottom-[-48px] left-[18%] h-28 w-28 rounded-full bg-cyan-300/12 blur-3xl"></div>
         <div class="relative">
           <p class="text-xs font-700 uppercase tracking-[0.24em] text-blue-100/78">
             Local analytics
           </p>
-          <h1
-            class="mt-3 max-w-[12ch] font-display text-[2.35rem] font-800 leading-[0.95] tracking-[-0.05em] sm:text-[3rem]"
-          >
+          <h1 class="mt-3 max-w-[12ch] font-display text-[2.35rem] font-800 leading-[0.95] tracking-[-0.05em] sm:text-[3rem]">
             Your !bangs usage history
           </h1>
           <p class="mt-4 max-w-[60ch] text-sm leading-7 text-blue-50/82 sm:text-[0.98rem]">
@@ -131,8 +121,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p
             id="stats-transfer-status"
             class="mt-3 hidden text-xs font-700 uppercase tracking-[0.16em] text-blue-100/78"
-          >
-          </p>
+          ></p>
         </div>
       </div>
     </div>
@@ -162,13 +151,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   </section>
 
   <section id="stats-empty" class="card mt-4 hidden p-6 sm:p-7">
-    <div
-      class="rounded-[28px] border border-dashed border-white/70 bg-bg-soft px-5 py-8 text-center dark:border-white/12"
-    >
+    <div class="rounded-[28px] border border-dashed border-white/70 bg-bg-soft px-5 py-8 text-center dark:border-white/12">
       <p class="text-xs font-700 uppercase tracking-[0.22em] text-primary-700">No activity yet</p>
-      <h2
-        class="mt-3 font-display text-[2rem] font-800 tracking-[-0.04em] text-text sm:text-[2.35rem]"
-      >
+      <h2 class="mt-3 font-display text-[2rem] font-800 tracking-[-0.04em] text-text sm:text-[2.35rem]">
         Use a few !bangs, then come back
       </h2>
       <p class="mx-auto mt-3 max-w-[50ch] text-sm leading-7 text-text-secondary">
@@ -209,8 +194,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         </div>
         <p class="text-xs text-text-secondary">Local time, device-only history</p>
       </div>
-      <p id="stats-heatmap-summary" class="mt-2 max-w-[72ch] text-sm leading-7 text-text-secondary">
-      </p>
+      <p
+        id="stats-heatmap-summary"
+        class="mt-2 max-w-[72ch] text-sm leading-7 text-text-secondary"
+      ></p>
       <div class="mt-5 overflow-x-auto pb-1">
         <div class="min-w-[780px]">
           <div class="mb-2 flex items-center gap-2 sm:gap-3">
@@ -219,13 +206,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               class="grid flex-1 gap-1.5"
               style="grid-template-columns: repeat(24, minmax(0, 1fr));"
             >
-              {
-                Array.from({ length: 24 }, (_, hour) => (
-                  <div class="text-center text-[10px] font-700 uppercase tracking-[0.14em] text-text-muted">
-                    {hour % 6 === 0 ? `${hour}` : ''}
-                  </div>
-                ))
-              }
+              {Array.from({ length: 24 }, (_, hour) => (
+                <div class="text-center text-[10px] font-700 uppercase tracking-[0.14em] text-text-muted">
+                  {hour % 6 === 0 ? `${hour}` : ''}
+                </div>
+              ))}
             </div>
           </div>
           <div
@@ -233,25 +218,16 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             class="grid gap-1.5"
             role="grid"
             aria-label="Search activity heatmap by day of week and hour"
-          >
-          </div>
+          ></div>
         </div>
       </div>
       <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-text-secondary">
         <span>Lower activity</span>
         <div class="flex items-center gap-1.5">
-          <span
-            class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.08)] dark:border-white/8"
-          ></span>
-          <span
-            class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.28)] dark:border-white/8"
-          ></span>
-          <span
-            class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.52)] dark:border-white/8"
-          ></span>
-          <span
-            class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(34,211,238,0.86)] dark:border-white/8"
-          ></span>
+          <span class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.08)] dark:border-white/8"></span>
+          <span class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.28)] dark:border-white/8"></span>
+          <span class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(59,130,246,0.52)] dark:border-white/8"></span>
+          <span class="h-3 w-5 rounded-full border border-white/65 bg-[rgba(34,211,238,0.86)] dark:border-white/8"></span>
         </div>
         <span>Higher activity</span>
       </div>

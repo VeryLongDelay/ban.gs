@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig, presetUno } from 'unocss';
+import type { UserConfig } from '@unocss/core';
+import presetUno, { type Theme } from '@unocss/preset-uno';
 
-export default defineConfig({
+export default {
   presets: [presetUno()],
   content: {
     filesystem: ['src/**/*.{astro,html,ts}']
@@ -717,8 +718,10 @@ export default defineConfig({
     { getCSS: () => readFileSync(new URL('./src/ui/design.css', import.meta.url), 'utf8') }
   ],
   shortcuts: {
-    card: 'rounded-[24px] border border-white/70 bg-bg-secondary p-5 shadow-[0_22px_50px_rgba(15,39,64,0.08)] backdrop-blur-xl sm:p-6',
-    btn: 'px-4 py-2.5 rounded-2xl text-sm font-600 transition-all duration-200 cursor-pointer border-none',
+    'card':
+      'rounded-[24px] border border-white/70 bg-bg-secondary p-5 shadow-[0_22px_50px_rgba(15,39,64,0.08)] backdrop-blur-xl sm:p-6',
+    'btn':
+      'px-4 py-2.5 rounded-2xl text-sm font-600 transition-all duration-200 cursor-pointer border-none',
     'btn-primary':
       'px-4 py-2.5 rounded-2xl text-sm font-600 transition-all duration-200 cursor-pointer border-none',
     'btn-danger':
@@ -727,4 +730,4 @@ export default defineConfig({
     'label-text': 'text-sm text-text-secondary leading-relaxed',
     'section-title': 'text-[1.05rem] font-700 tracking-tight text-text font-display'
   }
-});
+} satisfies UserConfig<Theme>;

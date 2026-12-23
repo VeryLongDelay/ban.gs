@@ -1,6 +1,6 @@
 ---
-import { SITE_TITLE } from "../config/site";
-import SiteLayout from "../layouts/SiteLayout.astro";
+import { SITE_TITLE } from '../config/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
@@ -10,7 +10,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   pageScript="bangs"
 >
   <section slot="search" class="card">
-    <label for="page-bang-search" class="section-title mb-3 block">Search available bangs</label>
+    <label for="page-bang-search" class="section-title mb-3 block">
+      Search available bangs
+    </label>
     <p class="label-text mb-3">
       Start typing to filter the built-in directory, or browse the first set alphabetically.
     </p>
@@ -71,7 +73,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     </section>
 
     <div class="grid gap-4 lg:grid-cols-2">
-
       <section class="card">
         <h2 class="section-title mb-3">Add a custom bang</h2>
         <p class="label-text mb-3">
@@ -101,7 +102,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
             class="input-field font-mono text-sm"
             required
           />
-          <button type="submit" class="btn-primary w-full sm:w-auto"> Add custom bang </button>
+          <button type="submit" class="btn-primary w-full sm:w-auto">
+            Add custom bang
+          </button>
         </form>
       </section>
 

@@ -11,9 +11,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   <div class="grid gap-4 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)]">
     <aside class="card h-fit p-5 sm:p-6">
       <p class="text-xs font-700 uppercase tracking-[0.24em] text-primary-700">Trust notes</p>
-      <h1
-        class="mt-2 font-display text-[2.4rem] font-800 leading-tight tracking-[-0.04em] text-text sm:text-[2.8rem]"
-      >
+      <h1 class="mt-2 font-display text-[2.4rem] font-800 leading-tight tracking-[-0.04em] text-text sm:text-[2.8rem]">
         FAQ
       </h1>
       <p class="mt-3 text-sm leading-7 text-text-secondary">
@@ -23,8 +21,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <div class="rounded-[20px] bg-bg-soft p-4">
           <p class="text-sm font-700 text-text">What is this?</p>
           <p class="mt-2 text-sm leading-6 text-text-secondary">
-            ban.gs is a search redirect tool, allowing you to search the web with !bangs, fast.
-            All redirection happens client-side, your search queries never leave your device and no
+            ban.gs is a search redirect tool, allowing you to search the web with !bangs, fast. All
+            redirection happens client-side, your search queries never leave your device and no
             information passes through ban.gs.
           </p>
         </div>
@@ -40,10 +38,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p class="text-sm font-700 text-text">Why does this exist?</p>
           <p class="mt-2 text-sm leading-6 text-text-secondary">
             Years of using DuckDuckGo and Kagi has conditioned me into a !bangs user. I admit I have
-            a bit of a problem, because I now cannot search the web without !bangs. <a
-              href="https://duckduckgo.com/"
-              target="_blank">DuckDuckGo</a
-            > resolves search results very very slowly, so I scratched my own itch.
+            a bit of a problem, because I now cannot search the web without !bangs.{' '}
+            <a href="https://duckduckgo.com/" target="_blank">
+              DuckDuckGo
+            </a>{' '}
+            resolves search results very very slowly, so I scratched my own itch.
           </p>
         </div>
       </div>
@@ -54,8 +53,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <h2 class="section-title mb-2">What is ban.gs?</h2>
         <p class="text-text-secondary">
           ban.gs is a shortcut search tool. It lets you type things like
-          <code>!gh react</code> to search GitHub, <code>!w cats</code> to search Wikipedia, or just plain
-          words for a normal web search.
+          <code>!gh react</code> to search GitHub, <code>!w cats</code> to search Wikipedia, or just
+          plain words for a normal web search.
         </p>
       </section>
 
@@ -64,13 +63,16 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p class="text-text-secondary">
           A !bang is a short code that starts with <code>!</code>. It tells ban.gs where to send
           your search. For example,
-          <code>!yt ambient music</code> searches <a
-            href="https://www.youtube.com/results?search_query=ambient%20music"
-            target="_blank">YouTube</a
-          > for <code>ambient music</code> and
-          <code>!mdn fetch</code> searches <a href="https://developer.mozilla.org/" target="_blank"
-            >MDN</a
-          > for <code>fetch</code>.
+          <code>!yt ambient music</code> searches{' '}
+          <a href="https://www.youtube.com/results?search_query=ambient%20music" target="_blank">
+            YouTube
+          </a>{' '}
+          for <code>ambient music</code> and
+          <code>!mdn fetch</code> searches{' '}
+          <a href="https://developer.mozilla.org/" target="_blank">
+            MDN
+          </a>{' '}
+          for <code>fetch</code>.
         </p>
       </section>
 
@@ -93,9 +95,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <section class="card">
         <h2 class="section-title mb-2">What happens if I type a normal search?</h2>
         <p class="text-text-secondary">
-          If you do not use a !bang, ban.gs sends the search to your default search engine.
-          Normally this default is <a href="https://duckduckgo.com/" target="_blank">DuckDuckGo</a>,
-          but you can change it in <a href="#settings">Settings</a>.
+          If you do not use a !bang, ban.gs sends the search to your default search engine. Normally
+          this default is{' '}
+          <a href="https://duckduckgo.com/" target="_blank">
+            DuckDuckGo
+          </a>
+          , but you can change it in <a href="#settings">Settings</a>.
         </p>
       </section>
 

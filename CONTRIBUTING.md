@@ -66,7 +66,7 @@ Add tests for new logic and user-facing behavior. Look at existing tests for pat
 
 ## Code style
 
-Formatting and linting are handled by [Biome](https://biomejs.dev). Run `pnpm run check` to verify and `pnpm run fix` to auto-fix.
+Formatting is handled by [Prettier](https://prettier.io). Run `pnpm run check` to verify and `pnpm run fix` to format.
 
 - Strict TypeScript (`strict: true`)
 - ESNext target

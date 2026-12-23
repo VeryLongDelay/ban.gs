@@ -73,4 +73,3 @@ export async function sendNodeResponse(response: Response, res: ServerResponse):
   }
   res.end();
 }
-

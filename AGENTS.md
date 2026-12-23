@@ -15,8 +15,8 @@ Production bundles are produced by **pnpm-managed Node scripts** (`scripts/build
 
 ## Commands agents should use
 
-| Goal                                                                       | Command             |
-| -------------------------------------------------------------------------- | ------------------- |
+| Goal                                                                       | Command              |
+| -------------------------------------------------------------------------- | -------------------- |
 | Install deps                                                               | `pnpm install`       |
 | Lint + format (must pass)                                                  | `pnpm run check`     |
 | Auto-fix lint/format                                                       | `pnpm run fix`       |
@@ -56,7 +56,7 @@ Long-form explanations (CSP, frecency, Docker, CI, release): **`DEVELOPMENT.md`*
 ## Conventions
 
 - **TypeScript:** `strict` enabled; respect existing patterns (imports, naming, minimal commenting).
-- **Lint/format:** **Biome** (`biome.jsonc`). Use `pnpm run check` / `pnpm run fix`.
+- **Formatting:** **Prettier** (`.prettierrc`). Use `pnpm run check` / `pnpm run fix`.
 - **CSS:** UnoCSS (`uno.config.ts`); CLI scans Astro and TS/HTML as configured in scripts.
 - **Routing/UI:** The site uses a shared Astro top bar/footer and a shared settings modal. The settings modal is route-addressable via page-specific `#settings` URLs such as `/#settings` and `/faq#settings`.
 - **Stats data:** The stats page is local-first and reads browser storage via the frecency snapshot in `src/sw/frecency.ts` / `src/sw/idb.ts`. Keep changes privacy-preserving and device-local unless the task explicitly says otherwise.
@@ -64,7 +64,7 @@ Long-form explanations (CSP, frecency, Docker, CI, release): **`DEVELOPMENT.md`*
 
 ## CI expectations
 
-GitHub Actions runs codegen `--from-merged`, typecheck, Biome, tests, and a full build without fetching bang sources from the network. Changes should keep that workflow green.
+GitHub Actions runs codegen `--from-merged`, typecheck, formatting checks, tests, and a full build without fetching bang sources from the network. Changes should keep that workflow green.
 
 ## User-facing copy / versioning
 
