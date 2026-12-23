@@ -24,6 +24,7 @@ const ASSETS = [
   '/app.js',
   '/theme.js',
   '/icon.svg',
+  '/assets/space-grotesk-700.woff2',
   '/site.webmanifest',
   '/apple-touch-icon.png',
   '/favicon.ico',

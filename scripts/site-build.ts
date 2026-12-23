@@ -80,6 +80,10 @@ async function cacheVersionFromOutputs(
     fingerprints.push(`${path}:${contentHash}`);
   }
 
+  const fontPath = 'src/ui/assets/space-grotesk-700.woff2';
+  const fontHash = createHash('sha256').update(await readFile(fontPath)).digest('hex');
+  fingerprints.push(`${fontPath}:${fontHash}`);
+
   return `fb-${createHash('sha256').update(fingerprints.join(',')).digest('hex').slice(0, 8)}`;
 }
 

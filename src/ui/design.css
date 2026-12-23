@@ -72,11 +72,19 @@ body::before {
   height: 100%;
   display: block;
 }
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/assets/space-grotesk-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .brand-name {
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-weight: 800;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
   font-size: 1.45rem;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.065em;
 }
 
 .site-nav {
@@ -393,10 +401,10 @@ footer.card {
   flex-shrink: 0;
   color: var(--ink);
   text-decoration: none;
-  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.footer-brand .brand-name {
   font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
 }
 
 .footer-brand img {
