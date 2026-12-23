@@ -5,6 +5,7 @@ skills-lock.json
 .gemini/
 .vscode/
 .astro/
+.vitest/
 .astro-build/
 .wrangler/
 wrangler.toml
