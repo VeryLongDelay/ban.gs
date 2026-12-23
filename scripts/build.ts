@@ -49,16 +49,18 @@ await writeFile(
   ].join('\n')
 );
 
-console.log('=== Pre-compress static assets ===');
-for (const file of await distFiles()) {
-  if (!/\.(html|js|svg|json|txt)$/u.test(file)) {
-    continue;
+if (!process.argv.includes('--preview')) {
+  console.log('=== Pre-compress static assets ===');
+  for (const file of await distFiles()) {
+    if (!/\.(html|js|svg|json|txt)$/u.test(file)) {
+      continue;
+    }
+    const content = await readFile(`dist/${file}`);
+    const br = brotliCompressSync(content, {
+      params: { [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY }
+    });
+    await writeFile(`dist/${file}.br`, br);
   }
-  const content = await readFile(`dist/${file}`);
-  const br = brotliCompressSync(content, {
-    params: { [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY }
-  });
-  await writeFile(`dist/${file}.br`, br);
 }
 
 console.log('=== Done ===');

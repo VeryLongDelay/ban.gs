@@ -5,9 +5,21 @@ interface Props {
   settingsHref?: string;
   exampleCount?: number;
   dailyRotation?: boolean;
+  routeRotationMs?: number;
 }
 
-const { settingsHref = '/#settings', exampleCount = 3, dailyRotation = true } = Astro.props;
+const { settingsHref = '/#settings', exampleCount = 3, dailyRotation = true, routeRotationMs = 30000 } = Astro.props;
+
+const routeExamples = [
+  { bang: '!gh', query: 'react', destination: 'GitHub' },
+  { bang: '!gh', query: 'react', destination: 'GitHub', bangLast: true },
+  { bang: '!w', query: 'saturn', destination: 'Wikipedia' },
+  { bang: '!yt', query: 'lofi coding', destination: 'YouTube' },
+  { bang: '!npm', query: 'typescript', destination: 'npm', bangLast: true },
+  { bang: '!mdn', query: 'fetch api', destination: 'MDN' },
+  { bang: '!so', query: 'astro props', destination: 'Stack Overflow', bangLast: true },
+  { bang: '!r', query: 'webdev', destination: 'Reddit' }
+];
 
 const examples = [
   { href: '/?q=!gh%20react', label: '!gh react' },
@@ -70,12 +82,12 @@ const examples = [
       engine.
     </p>
   </div>
-  <div class="route-example" aria-label="Example of a bang redirect">
+  <div class="route-example" aria-label="Example of a bang redirect" data-routes={JSON.stringify(routeExamples)} data-rotation-ms={routeRotationMs}>
     <p class="eyebrow">How it works</p>
     <div class="route-step">
       <span class="route-step-label">You type</span>
       <code>
-        <strong>!gh</strong> react
+        <strong>{routeExamples[0].bang}</strong> {routeExamples[0].query}
       </code>
     </div>
     <div class="route-connector" aria-hidden="true">
@@ -84,7 +96,7 @@ const examples = [
     <div class="route-step">
       <span class="route-step-label">Search on</span>
       <span class="route-destination">
-        GitHub <span aria-hidden="true">↗</span>
+        <span class="route-name">{routeExamples[0].destination}</span> <span aria-hidden="true">↗</span>
       </span>
     </div>
   </div>
@@ -117,4 +129,26 @@ const examples = [
 <script>
   import { showSearchExamples } from '../ui/try-search-examples';
   showSearchExamples();
+
+  document.querySelectorAll<HTMLElement>('.route-example[data-routes]').forEach((card) => {
+    const routes: { bang: string; query: string; destination: string; bangLast?: boolean }[] = JSON.parse(card.dataset.routes!);
+    const code = card.querySelector('code');
+    const name = card.querySelector('.route-name');
+    if (!code || !name || routes.length < 2) return;
+    let selected = 0;
+    const showNext = () => {
+      selected = (selected + 1 + Math.floor(Math.random() * (routes.length - 1))) % routes.length;
+      const route = routes[selected];
+      const bang = document.createElement('strong');
+      bang.textContent = route.bang;
+      if (route.bangLast) code.replaceChildren(route.query + ' ', bang);
+      else code.replaceChildren(bang, ' ' + route.query);
+      name.textContent = route.destination;
+    };
+    showNext();
+    const rotationMs = Number(card.dataset.rotationMs);
+    window.setInterval(() => {
+      if (!document.hidden) showNext();
+    }, Number.isFinite(rotationMs) && rotationMs > 0 ? rotationMs : 30000);
+  });
 </script>

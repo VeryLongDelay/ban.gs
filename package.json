@@ -17,7 +17,7 @@
     "fix": "prettier --write .",
     "lint": "pnpm run check",
     "lint:fix": "pnpm run fix",
-    "preview": "node --import tsx scripts/build.ts && wrangler pages dev",
+    "preview": "node --import tsx scripts/build.ts --preview && wrangler pages dev",
     "profile": "node --import tsx scripts/profile.ts",
     "start": "node --import tsx scripts/start.ts",
     "test": "vitest run",

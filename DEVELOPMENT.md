@@ -25,7 +25,7 @@ pnpm run clean      # remove dist/
 
 # Cloudflare Pages (requires Wrangler login / project config)
 pnpm run deploy     # build (refreshes stale bang artifacts) + wrangler pages deploy dist
-pnpm run preview    # build (generates missing bang artifacts) + wrangler pages dev
+pnpm run preview    # build without Brotli precompression + wrangler pages dev
 
 # Astro only (writes `.astro-build/`; production HTML still goes through `build` / `dev`)
 pnpm run build:astro
@@ -179,7 +179,7 @@ On **self-hosted** (Docker/Railway via `start.ts`), the Node server sets headers
 7. **`dist/_headers`** — Regenerated with per-route CSP (script hashes from inline `<script>` blocks in the built HTML) plus `Content-Type` for `/opensearch.xml`.
 8. **Pre-compress** — Qualifying static assets get Brotli-compressed `.br` siblings. The production server serves `.br` when the client supports it, falling back to uncompressed.
 
-Build and profile regenerate bang artifacts when missing or when the merged data or generator changes. Preview and deploy use the build freshness check.
+Build and profile regenerate bang artifacts when missing or when the merged data or generator changes. Preview and deploy use the build freshness check. Preview skips Brotli precompression for faster startup. Deploy retains the full production build.
 
 ## Frecency
 
